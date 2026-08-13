@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your To-Do List</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>👋 Hello, <%= user.name || 'User' %>
+            </h1>
+            <form action="/logout" method="POST">
+                <button type="submit" class="btn-logout">Sign Out</button>
+            </form>
+        </div>
+
+        <!-- Input Form -->
+        <form action="/todos" method="POST" class="task-form">
+            <input type="text" name="title" placeholder="What needs to be done?" required autocomplete="off" />
+            <button type="submit" class="btn-add">Add</button>
+        </form>
+
+        <!-- Task List -->
+        <ul class="task-list">
+            <% if (todos.length===0) { %>
+                <li class="empty-state">No tasks yet! Add one above to get started.</li>
+                <% } else { %>
+                    <% todos.forEach(function(todo) { %>
+                        <li class="task-item">
+                            <span class="task-title <%= todo.completed ? 'completed' : '' %>">
+                                <%= todo.title %>
+                            </span>
+
+                            <div class="task-actions">
+                                <form action="/todos/<%= todo.id %>/toggle" method="POST" style="display:inline;">
+                                    <button type="submit" class="btn-action btn-toggle">
+                                        <%= todo.completed ? 'Undo' : 'Done' %>
+                                    </button>
+                                </form>
+
+                                <form action="/todos/<%= todo.id %>/delete" method="POST" style="display:inline;">
+                                    <button type="submit" class="btn-action btn-delete">Delete</button>
+                                </form>
+                            </div>
+                        </li>
+                        <% }); %>
+                            <% } %>
+        </ul>
+    </div>
+</body>
+
+</html>
